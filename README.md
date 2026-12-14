@@ -1,43 +1,79 @@
 ﻿# win_serverlab
 
-A hands-on lab for exploring, learning, and tinkering with **Windows Server 2025**.
+A hands-on Windows Server 2025 lab: a single-forest Active Directory domain (`nwane.local`) on VirtualBox, built up one lab at a time and documented as I go.
 
-Everything here is meant to be reproducible: scripts to build the lab, notes on what I learned, and write-ups of each experiment.
+Everything here is meant to be reproducible: scripts to build and check the lab, notes on what I learned, and a write-up of each lab.
 
-## Lab tracks
+## Labs
 
-| # | Track | Topics | Status |
-|---|-------|--------|--------|
-| 01 | [Install and baseline](labs/01-install-and-baseline) | Evaluation ISO, VM creation, Server Core vs Desktop Experience, initial config | In progress |
-| 02 | [Active Directory](labs/02-active-directory) | AD DS, domain join, GPO, new 2025 features (e.g. 32k database page size, DC-level improvements) | Done (domain, DHCP, 5 joined clients, DNS); GPO not started |
-| 03 | [Networking, DNS, DHCP](labs/03-networking-dns-dhcp) | DNS, DHCP, SMB over QUIC, networking changes in 2025 | In progress (DNS and DHCP done in Lab 02; SMB over QUIC and 2025 changes not started) |
-| 04 | [Hyper-V and containers](labs/04-hyper-v-and-containers) | Nested virtualization, Hyper-V, Windows containers, GPU partitioning | Planned |
-| 05 | [Security hardening](labs/05-security-hardening) | Baselines, Defender, Credential Guard, delegated managed service accounts (dMSA) | Planned |
+The labs run in order. Each one has a "done when" checklist in its README, and the next lab doesn't start until every box in the current one is checked.
+
+| # | Lab | Goal | Done when | Status |
+|---|-----|------|-----------|--------|
+| 01 | [Install and baseline](labs/01-install-and-baseline) | Install Server 2025, Core and Desktop Experience | Both VMs installed and configured | Done |
+| 02 | [Active Directory](labs/02-active-directory) | DC01 with AD DS, DNS and DHCP, five domain-joined Windows 11 clients | `dcdiag` passes and all clients join and lease addresses | Done |
+| 03 | [Identity](labs/03-identity) | Department OUs and groups, Tech Support group, scripted onboarding and offboarding | Every user is in a department OU and group, and scripts create and disable users | In progress (3 of 10) |
+| 04 | [Group Policy](labs/04-group-policy) | Remote management, Tech Support as local admin, password and lockout policy, USB block, Windows LAPS | `gpresult /r` on all five clients shows every GPO applied | In progress (1 of 6) |
+| 05 | [File services](labs/05-file-services) | Department shares with group-based permissions and mapped drives | An HR user is denied the Finance share | Not started |
+| 06 | [Network](labs/06-network) | pfSense in front of the lab, NAT adapter removed from DC01 | Clients reach the internet through pfSense and `dcdiag` still passes | Not started |
+| 07 | [Backup and recovery](labs/07-backup-and-recovery) | AD Recycle Bin, system state backup, snapshot routine | A deleted OU is restored and DC01 is recovered from backup | Not started |
+| 08 | [Security](labs/08-security) | Audit policy, Sysmon, central logs, attacks from Kali and their fixes | Each attack is detected in the logs, fixed, and rerun to prove the fix | In progress (1 of 10) |
+
+**Up next:** Lab 03.
+
+The order follows dependencies: the Tech Support GPO in Lab 04 needs the group from Lab 03, mapped drives need the shares from Lab 05, the network change in Lab 06 settles before detection is built on it, and backups in Lab 07 come before attacking the domain in Lab 08.
+
+## Lab environment
+
+| Item | Detail |
+|---|---|
+| Host | HP Z2 SFF G4, Windows 11 Pro, 16 GB RAM, Oracle VirtualBox |
+| Domain | `nwane.local` (NetBIOS `NWANE`), Windows Server 2025 functional level |
+| DC01 | Windows Server 2025 Standard Evaluation (Desktop Experience), 192.168.10.10 |
+| Clients | WIN11-01 to WIN11-05, Windows 11 Pro, DHCP from DC01 |
+| Network | VirtualBox Internal Network `labnet`, 192.168.10.0/24 |
+
+## Session routine
+
+Every lab session ends the same way:
+
+1. Take a VirtualBox snapshot named after what was finished, for example `Lab 03: groups created`.
+2. Add a dated line to the lab's log.
+3. Commit and push.
+
+At the end of each lab, run [`scripts/Get-LabInventory.ps1`](scripts/Get-LabInventory.ps1) on DC01 and record the results, so the repo shows what's actually on the server.
+
+## Later
+
+Ideas that come up mid-lab go here, not into the current lab. Nothing on this list starts until Lab 08 is done.
+
+- Lab 01 footprint comparison: disk, RAM and services, Server Core vs Desktop Experience
+- Ubuntu server VM (nginx is installed on `ubuntu-lab`) joined to the lab network
+- WSUS for patching clients that have no internet
+- Server Core member server managed remotely
+- SMB over QUIC and other Server 2025 networking features
+- Hyper-V and Windows containers (needs nested virtualization, not practical on this host)
+- Second domain controller and replication
 
 ## Repo layout
 
 ```
-docs/     Lab design, topology, how to set up the host
-labs/     One folder per track, each with a README and scripts
-scripts/  Reusable PowerShell helpers (VM builders, config helpers)
+docs/     Lab design and host setup
+labs/     One folder per lab, each with a README, checklist and log
+scripts/  PowerShell helpers (inventory, user creation, VM builders)
 notes/    Scratch notes and things learned
 ```
 
 ## Requirements
 
-- A host that can run several VMs (Lab 02 runs on VirtualBox; any hypervisor works)
-- Windows Server 2025 evaluation ISO (180-day, from the Microsoft Evaluation Center)
-- PowerShell 7+
-
-## Getting started
-
-1. Read [docs/lab-setup.md](docs/lab-setup.md)
-2. Run `scripts/New-LabVM.ps1` to create a VM
-3. Work through the tracks in order, or jump to whichever interests you
+- A host with about 16 GB of RAM (run DC01 plus two or three clients at a time)
+- Oracle VirtualBox
+- Windows Server 2025 and Windows 11 evaluation ISOs from the Microsoft Evaluation Center
+- Windows PowerShell 5.1 (built into Server 2025) with the ActiveDirectory, GroupPolicy and DhcpServer modules
 
 ## Safety
 
-This is a lab. Don't commit passwords, product keys, ISO files, or VHDX files. The `.gitignore` blocks the common ones.
+This is a lab. Don't commit passwords, product keys, ISO files, or disk images. The `.gitignore` blocks the common ones.
 
 ## License
 

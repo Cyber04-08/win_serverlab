@@ -1,4 +1,4 @@
-﻿# Lab 02: Active Directory
+# Lab 02: Active Directory
 
 ## Goals
 - Promote a Desktop Experience server to a domain controller for a new forest
@@ -108,9 +108,8 @@ Notes:
 | Reverse DNS | `nslookup 192.168.10.10` | Pass: DC01.nwane.local (was "UnKnown" before the reverse zone) |
 | Forward DNS | `nslookup DC01.nwane.local` | Pass: 192.168.10.10 only |
 
-## Open items
-- Check reverse lookups from every client, not just one.
-- Take snapshots of DC01 and WIN11-01 at this known-good state.
+## Status
+Closed on 2026-12-14. Later work on this domain (OUs, users, groups, Group Policy, backups, security) continues in Labs 03 to 08. Snapshots are now part of the session routine in the main README.
 
 ## Screenshots
 

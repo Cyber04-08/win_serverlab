@@ -1,4 +1,4 @@
-﻿# Lab 01: Install and baseline
+# Lab 01: Install and baseline
 
 ## Goals
 - Install Server 2025 as both Server Core and Desktop Experience
@@ -11,4 +11,5 @@
 - Built a second VM, `winserver25_gui`, with the **Desktop Experience**. I'm **keeping the Core VM** to use later.
 - Details and comparison: [notes/core-vs-desktop-experience.md](../../notes/core-vs-desktop-experience.md)
 
-_Add notes as you go._
+## Status
+Closed on 2026-12-14. The footprint comparison (disk, RAM, services) moved to the Later list in the main README.
