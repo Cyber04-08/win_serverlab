@@ -25,3 +25,4 @@ Give `nwane.local` a realistic structure: users in department OUs and security g
 - Reorganized users into department OUs under LAB.
 - Ran `Get-LabInventory.ps1` to record the real state of DC01. No custom security groups exist yet; the Tech Support group from earlier notes is gone.
 - Found DC01 set to sign in automatically as a non-existent account (`rickky`), which showed a "user name or password is incorrect" error at every boot. Set `AutoAdminLogon` to 0 and the default user to `master`.
+- set up LabLog, GitHub auth, and re-cloned repo
