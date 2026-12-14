@@ -41,6 +41,16 @@ Every lab session ends the same way:
 2. Add a dated line to the lab's log.
 3. Commit and push.
 
+[`scripts/LabLog.ps1`](scripts/LabLog.ps1) makes steps 2 and 3 quick from the host PC:
+
+```powershell
+labstatus                                   # where am I, what's left
+lablog "Created HR, IT and Accounting groups"
+labdone "One security group per department" # tick the checklist item
+labshot hr-groups "HR group members in ADUC" # newest Win+Shift+S screenshot
+labsave                                     # commit and push
+```
+
 At the end of each lab, run [`scripts/Get-LabInventory.ps1`](scripts/Get-LabInventory.ps1) on DC01 and record the results, so the repo shows what's actually on the server.
 
 ## Later
