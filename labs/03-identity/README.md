@@ -5,7 +5,7 @@ Give `nwane.local` a realistic structure: users in department OUs and security g
 
 ## Done when
 
-- [x] LAB OU with ACCOUNTING, HR, IT and STUDENT under it, protected from accidental deletion
+- [x] LAB OU with ACCOUNTING, HR and STUDENT under it, and an IT OU at the domain root, all protected from accidental deletion.
 - [x] Users created in their department OUs with the Department attribute set (mbrooks, dking in IT; jellis in ACCOUNTING; scarter in HR; rjones in STUDENT)
 - [x] WORKSTATIONS OU created and WIN11-01 to WIN11-05 moved into it
 - [x] One security group per department, with every user in their group
@@ -33,3 +33,4 @@ Give `nwane.local` a realistic structure: users in department OUs and security g
 - TechSupport_GG in the IT OU
   ![TechSupport_GG in the IT OU](screenshots/techsupport-group.png)
 - Created TechSupport_GG in the IT OU, direct membership only (mbrooks first), for least privilege
+- Moved the IT OU out of LAB so a future help desk delegation on LAB can't reach IT accounts, including TechSupport_GG members. Protection re-enabled, no GPO links affected.
