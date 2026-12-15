@@ -10,7 +10,7 @@ Give `nwane.local` a realistic structure: users in department OUs and security g
 - [x] WORKSTATIONS OU created and WIN11-01 to WIN11-05 moved into it
 - [x] One security group per department, with every user in their group
 - [x] Tech Support group created outside the Domain Controllers OU
-- [ ] Department names consistent between OU and attribute (jellis is in ACCOUNTING with Department "Finance")
+- [x] Department names consistent between OU and attribute (jellis is in ACCOUNTING with Department "Finance")
 - [ ] `New-LabUsers.ps1` places each user in the right OU and group from a Department column in `users.csv`
 - [ ] Offboarding script: disable the account, remove its groups, move it to a Disabled Users OU
 - [x] `redircmp` so newly joined computers land in WORKSTATIONS
@@ -37,3 +37,4 @@ Give `nwane.local` a realistic structure: users in department OUs and security g
 - New computers default to WORKSTATIONS
   ![New computers default to WORKSTATIONS](screenshots/redircmp.png)
 - Ran redircmp (elevated session needed) so new computers land in WORKSTATIONS
+- Set jellis to Accounting and rjones to Student so Department matches OU for all users
