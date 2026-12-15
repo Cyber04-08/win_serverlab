@@ -8,7 +8,7 @@ Give `nwane.local` a realistic structure: users in department OUs and security g
 - [x] LAB OU with ACCOUNTING, HR, IT and STUDENT under it, protected from accidental deletion
 - [x] Users created in their department OUs with the Department attribute set (mbrooks, dking in IT; jellis in ACCOUNTING; scarter in HR; rjones in STUDENT)
 - [x] WORKSTATIONS OU created and WIN11-01 to WIN11-05 moved into it
-- [ ] One security group per department, with every user in their group
+- [x] One security group per department, with every user in their group
 - [ ] Tech Support group created outside the Domain Controllers OU
 - [ ] Department names consistent between OU and attribute (jellis is in ACCOUNTING with Department "Finance")
 - [ ] `New-LabUsers.ps1` places each user in the right OU and group from a Department column in `users.csv`
@@ -26,3 +26,5 @@ Give `nwane.local` a realistic structure: users in department OUs and security g
 - Ran `Get-LabInventory.ps1` to record the real state of DC01. No custom security groups exist yet; the Tech Support group from earlier notes is gone.
 - Found DC01 set to sign in automatically as a non-existent account (`rickky`), which showed a "user name or password is incorrect" error at every boot. Set `AutoAdminLogon` to 0 and the default user to `master`.
 - set up LabLog, GitHub auth, and re-cloned repo
+- Four departments groups and their members
+  ![Four departments groups and their members](screenshots/group-members.png)
