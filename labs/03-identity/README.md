@@ -13,7 +13,7 @@ Give `nwane.local` a realistic structure: users in department OUs and security g
 - [ ] Department names consistent between OU and attribute (jellis is in ACCOUNTING with Department "Finance")
 - [ ] `New-LabUsers.ps1` places each user in the right OU and group from a Department column in `users.csv`
 - [ ] Offboarding script: disable the account, remove its groups, move it to a Disabled Users OU
-- [ ] `redircmp` so newly joined computers land in WORKSTATIONS
+- [x] `redircmp` so newly joined computers land in WORKSTATIONS
 - [ ] `New-LabUsers.ps1`, `users.csv` and the offboarding script committed to `scripts/`
 
 ## Log
@@ -34,3 +34,6 @@ Give `nwane.local` a realistic structure: users in department OUs and security g
   ![TechSupport_GG in the IT OU](screenshots/techsupport-group.png)
 - Created TechSupport_GG in the IT OU, direct membership only (mbrooks first), for least privilege
 - Moved the IT OU out of LAB so a future help desk delegation on LAB can't reach IT accounts, including TechSupport_GG members. Protection re-enabled, no GPO links affected.
+- New computers default to WORKSTATIONS
+  ![New computers default to WORKSTATIONS](screenshots/redircmp.png)
+- Ran redircmp (elevated session needed) so new computers land in WORKSTATIONS
