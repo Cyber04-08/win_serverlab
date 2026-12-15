@@ -9,7 +9,7 @@ Give `nwane.local` a realistic structure: users in department OUs and security g
 - [x] Users created in their department OUs with the Department attribute set (mbrooks, dking in IT; jellis in ACCOUNTING; scarter in HR; rjones in STUDENT)
 - [x] WORKSTATIONS OU created and WIN11-01 to WIN11-05 moved into it
 - [x] One security group per department, with every user in their group
-- [ ] Tech Support group created outside the Domain Controllers OU
+- [x] Tech Support group created outside the Domain Controllers OU
 - [ ] Department names consistent between OU and attribute (jellis is in ACCOUNTING with Department "Finance")
 - [ ] `New-LabUsers.ps1` places each user in the right OU and group from a Department column in `users.csv`
 - [ ] Offboarding script: disable the account, remove its groups, move it to a Disabled Users OU
@@ -28,3 +28,8 @@ Give `nwane.local` a realistic structure: users in department OUs and security g
 - set up LabLog, GitHub auth, and re-cloned repo
 - Four departments groups and their members
   ![Four departments groups and their members](screenshots/group-members.png)
+
+### 2026-12-15
+- TechSupport_GG in the IT OU
+  ![TechSupport_GG in the IT OU](screenshots/techsupport-group.png)
+- Created TechSupport_GG in the IT OU, direct membership only (mbrooks first), for least privilege
