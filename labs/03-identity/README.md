@@ -38,3 +38,4 @@ Give `nwane.local` a realistic structure: users in department OUs and security g
   ![New computers default to WORKSTATIONS](screenshots/redircmp.png)
 - Ran redircmp (elevated session needed) so new computers land in WORKSTATIONS
 - Set jellis to Accounting and rjones to Student so Department matches OU for all users
+- Wrote the validation half of the onboarding script: checks each CSV row's group and OU exist before anything is created
