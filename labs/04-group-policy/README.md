@@ -13,4 +13,7 @@ Manage the workstations centrally: remote administration, least-privilege local 
 - [ ] Windows LAPS: schema updated, GPO applied, each client has its own managed local admin password
 
 ## Log
-_Add dated entries as you go._
+
+### 2026-12-21
+- tuser disabled and moved to Disabled Users ![offboard test](screenshots/offboard-test.png)
+- Tested New-LabUsers.ps1 (validation, WhatIf, creation, rerun) and Disable-LabUser.ps1 (WhatIf, offboarding, refusal of master) on DC01 with a test user

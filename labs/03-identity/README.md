@@ -11,8 +11,8 @@ Give `nwane.local` a realistic structure: users in department OUs and security g
 - [x] One security group per department, with every user in their group
 - [x] Tech Support group created outside the Domain Controllers OU
 - [x] Department names consistent between OU and attribute (jellis was in ACCOUNTING with Department "Finance"; fixed 2026-12-15, rjones had a blank Department and was set to Student)
-- [ ] `New-LabUsers.ps1` places each user in the right OU and group from a Department column in `users.csv`
-- [ ] Offboarding script: disable the account, remove its groups, move it to a Disabled Users OU
+- [x] `New-LabUsers.ps1` places each user in the right OU and group from a Department column in `users.csv`
+- [x] Offboarding script: disable the account, remove its groups, move it to a Disabled Users OU
 - [x] `redircmp` so newly joined computers land in WORKSTATIONS
 - [x] `New-LabUsers.ps1`, `users.csv` and the offboarding script committed to `scripts/`
 
@@ -44,7 +44,6 @@ Give `nwane.local` a realistic structure: users in department OUs and security g
 - Committed `New-LabUsers.ps1`, `Disable-LabUser.ps1` and `users.csv` to `scripts/`. Both scripts support `-WhatIf` and are written for PowerShell 5.1.
 - `New-LabUsers.ps1` validates every CSV row first (the Department must match one OU and a `<Department>_GG` group must exist) and stops without creating anything if a row is bad. It then creates each missing user in the department OU, forces a password change at first logon, and adds the user to the department group. Existing accounts are skipped.
 - `Disable-LabUser.ps1` records the old OU and groups in the Description, disables the account, removes its groups, and moves it to a Disabled Users OU, creating the OU (protected) if needed. It refuses privileged accounts.
-- Not yet tested on DC01, so the two script checkboxes stay open until the test plan below passes.
 
 ## Testing the scripts
 
