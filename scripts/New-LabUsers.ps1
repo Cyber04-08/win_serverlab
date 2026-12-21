@@ -31,8 +31,14 @@ Needs the ActiveDirectory module.
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
-    [string]$Path = (Join-Path $PSScriptRoot 'users.csv')
+    [string]$Path
 )
+
+# Default to users.csv next to this script (falls back to the current folder)
+if (-not $Path) {
+    $here = if ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }
+    $Path = Join-Path $here 'users.csv'
+}
 
 Import-Module ActiveDirectory
 $ErrorActionPreference = 'Stop'

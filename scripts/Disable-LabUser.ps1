@@ -88,19 +88,19 @@ if ($PSCmdlet.ShouldProcess($SamAccountName, "Record old OU and groups in Descri
 
 if ($PSCmdlet.ShouldProcess($SamAccountName, 'Disable the account')) {
     Disable-ADAccount -Identity $user
-    Write-Host "$SamAccountName: disabled"
+    Write-Host "${SamAccountName}: disabled"
 }
 
 if ($removable.Count -gt 0) {
     if ($PSCmdlet.ShouldProcess($SamAccountName, "Remove from groups: $groupNames")) {
         Remove-ADPrincipalGroupMembership -Identity $user -MemberOf $removable -Confirm:$false
-        Write-Host "$SamAccountName: removed from $groupNames"
+        Write-Host "${SamAccountName}: removed from $groupNames"
     }
 }
 
 if ($PSCmdlet.ShouldProcess($SamAccountName, "Move to $targetOU")) {
     Move-ADObject -Identity $user.DistinguishedName -TargetPath $targetOU
-    Write-Host "$SamAccountName: moved to $targetOU"
+    Write-Host "${SamAccountName}: moved to $targetOU"
 }
 
 if ($WhatIfPreference) { Write-Host "(-WhatIf was on, so nothing was actually changed.)" }
