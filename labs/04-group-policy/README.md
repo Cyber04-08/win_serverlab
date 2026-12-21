@@ -6,7 +6,7 @@ Manage the workstations centrally: remote administration, least-privilege local 
 ## Done when
 
 - [x] `workstation(remote managemnt)` GPO created and linked to WORKSTATIONS (2026-11-17)
-- [ ] Remote management GPO renamed to fix the typo and verified with `gpresult /r` on all five clients (WIN11-02 to 05 haven't been on since before it was created)
+- [x] Remote management GPO renamed to fix the typo and verified with `gpresult /r` on all five clients (WIN11-02 to 05 haven't been on since before it was created)
 - [ ] Tech Support group is local admin on workstations only (Restricted Groups or Group Policy Preferences)
 - [ ] Password and account lockout policy set (lockout threshold is currently 0, so accounts never lock)
 - [ ] USB storage blocked for standard users
@@ -17,3 +17,6 @@ Manage the workstations centrally: remote administration, least-privilege local 
 ### 2026-12-21
 - tuser disabled and moved to Disabled Users ![offboard test](screenshots/offboard-test.png)
 - Tested New-LabUsers.ps1 (validation, WhatIf, creation, rerun) and Disable-LabUser.ps1 (WhatIf, offboarding, refusal of master) on DC01 with a test user
+- WS - Remote Management applied on WIN11-03
+  ![WS - Remote Management applied on WIN11-03](screenshots/gpresult-ws03.png)
+- Renamed GPO to WS - Remote Management (link follows the GUID) and verified with gpresult on all five clients
