@@ -14,7 +14,7 @@ Give `nwane.local` a realistic structure: users in department OUs and security g
 - [ ] `New-LabUsers.ps1` places each user in the right OU and group from a Department column in `users.csv`
 - [ ] Offboarding script: disable the account, remove its groups, move it to a Disabled Users OU
 - [x] `redircmp` so newly joined computers land in WORKSTATIONS
-- [ ] `New-LabUsers.ps1`, `users.csv` and the offboarding script committed to `scripts/`
+- [x] `New-LabUsers.ps1`, `users.csv` and the offboarding script committed to `scripts/`
 
 ## Log
 ### 2026-11-17
@@ -39,3 +39,26 @@ Give `nwane.local` a realistic structure: users in department OUs and security g
 - Ran redircmp (elevated session needed) so new computers land in WORKSTATIONS
 - Set jellis to Accounting and rjones to Student so Department matches OU for all users
 - Wrote the validation half of the onboarding script: checks each CSV row's group and OU exist before anything is created
+
+### 2026-12-21
+- Committed `New-LabUsers.ps1`, `Disable-LabUser.ps1` and `users.csv` to `scripts/`. Both scripts support `-WhatIf` and are written for PowerShell 5.1.
+- `New-LabUsers.ps1` validates every CSV row first (the Department must match one OU and a `<Department>_GG` group must exist) and stops without creating anything if a row is bad. It then creates each missing user in the department OU, forces a password change at first logon, and adds the user to the department group. Existing accounts are skipped.
+- `Disable-LabUser.ps1` records the old OU and groups in the Description, disables the account, removes its groups, and moves it to a Disabled Users OU, creating the OU (protected) if needed. It refuses privileged accounts.
+- Not yet tested on DC01, so the two script checkboxes stay open until the test plan below passes.
+
+## Testing the scripts
+
+Run these on DC01 in an elevated PowerShell 5.1 session. To get the scripts onto DC01:
+
+```powershell
+cd C:\Users\master\Desktop\LabScripts
+$base = "https://raw.githubusercontent.com/Cyber04-08/win_serverlab/main/scripts"
+"New-LabUsers.ps1","Disable-LabUser.ps1","users.csv" | ForEach-Object { Invoke-WebRequest "$base/$_" -OutFile ".\$_" -UseBasicParsing }
+```
+
+1. `.\New-LabUsers.ps1 -WhatIf` on the real CSV: expect `All 4 rows valid.` and four `Account Already Exists` lines.
+2. Copy `users.csv` to `test.csv`, add `Test,User,IT,Tester`, and run `.\New-LabUsers.ps1 -Path .\test.csv -WhatIf`: expect a "What if" line for `tuser` only.
+3. Change one Department in `test.csv` to `Finance` and rerun: expect a warning for that row and `Nothing was created.`
+4. Fix the file and run it for real: expect a password prompt, then `tuser: created`. Check with `Get-ADUser tuser -Properties Department,Title | Select SamAccountName,Department,Title,DistinguishedName` and `Get-ADGroupMember IT_GG`.
+5. `.\Disable-LabUser.ps1 tuser -WhatIf`, then without `-WhatIf`: expect the Disabled Users OU to be created, `tuser` disabled, out of IT_GG, and moved there. Check the Description for the old OU and groups.
+6. `.\Disable-LabUser.ps1 master` must refuse, because `master` is in Domain Admins.
