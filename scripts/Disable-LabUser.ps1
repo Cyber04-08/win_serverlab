@@ -62,7 +62,7 @@ $groups = @(Get-ADPrincipalGroupMembership -Identity $user)
 $privileged = 'Domain Admins', 'Enterprise Admins', 'Schema Admins', 'Administrators'
 $blocked    = @($groups | Where-Object { $privileged -contains $_.Name })
 if ($blocked.Count -gt 0) {
-    throw "$SamAccountName is in $(($blocked | ForEach-Object Name) -join ', '). Offboard privileged accounts by hand."
+    throw "$SamAccountName is in $(($blocked.Name) -join ', '). Offboard privileged accounts by hand."
 }
 
 # --- Make sure the Disabled Users OU exists -----------------------------------
@@ -78,7 +78,7 @@ catch {
 
 # --- Offboard -----------------------------------------------------------------
 $removable  = @($groups | Where-Object { $_.Name -ne 'Domain Users' })
-$groupNames = ($removable | ForEach-Object Name) -join ', '
+$groupNames = ($removable.Name) -join ', '
 $oldOU      = ($user.DistinguishedName -split ',', 2)[1]
 $note       = "Disabled $(Get-Date -Format 'yyyy-MM-dd') by $env:USERNAME. Was in $oldOU. Groups: $groupNames"
 

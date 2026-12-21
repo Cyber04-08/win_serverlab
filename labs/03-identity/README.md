@@ -60,5 +60,5 @@ $base = "https://raw.githubusercontent.com/Cyber04-08/win_serverlab/main/scripts
 2. Copy `users.csv` to `test.csv`, add `Test,User,IT,Tester`, and run `.\New-LabUsers.ps1 -Path .\test.csv -WhatIf`: expect a "What if" line for `tuser` only.
 3. Change one Department in `test.csv` to `Finance` and rerun: expect a warning for that row and `Nothing was created.`
 4. Fix the file and run it for real: expect a password prompt, then `tuser: created`. Check with `Get-ADUser tuser -Properties Department,Title | Select SamAccountName,Department,Title,DistinguishedName` and `Get-ADGroupMember IT_GG`.
-5. `.\Disable-LabUser.ps1 tuser -WhatIf`, then without `-WhatIf`: expect the Disabled Users OU to be created, `tuser` disabled, out of IT_GG, and moved there. Check the Description for the old OU and groups.
+5. `.\Disable-LabUser.ps1 tuser -WhatIf`, then without `-WhatIf`: expect the Disabled Users OU to be created if it doesn't exist yet, `tuser` disabled, out of IT_GG, and moved there. Check the Description for the old OU and groups.
 6. `.\Disable-LabUser.ps1 master` must refuse, because `master` is in Domain Admins.
