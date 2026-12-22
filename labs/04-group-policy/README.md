@@ -7,10 +7,11 @@ Manage the workstations centrally: remote administration, least-privilege local 
 
 - [x] `workstation(remote managemnt)` GPO created and linked to WORKSTATIONS (2026-11-17)
 - [x] Remote management GPO renamed to fix the typo and verified with `gpresult /r` on all five clients (WIN11-02 to 05 haven't been on since before it was created)
-- [ ] Tech Support group is local admin on workstations only (Restricted Groups or Group Policy Preferences)
+- [x] Tech Support group is local admin on workstations only (Restricted Groups or Group Policy Preferences)
 - [ ] Password and account lockout policy set (lockout threshold is currently 0, so accounts never lock)
 - [ ] USB storage blocked for standard users
 - [ ] Windows LAPS: schema updated, GPO applied, each client has its own managed local admin password
+- [ ] Leftover local admin `sam` (from cloning WIN11-01) disabled on all clients by GPO, after LAPS works
 
 ## Log
 
@@ -20,3 +21,6 @@ Manage the workstations centrally: remote administration, least-privilege local 
 - WS - Remote Management applied on WIN11-03
   ![WS - Remote Management applied on WIN11-03](screenshots/gpresult-ws03.png)
 - Renamed GPO to WS - Remote Management (link follows the GUID) and verified with gpresult on all five clients
+
+### 2026-12-22
+- WS - TechSupport Local Admin (GPP Update) adds TechSupport_GG to local Administrators. Found a leftover local admin account 'sam' from setup; review before LAPS
