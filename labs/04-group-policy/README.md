@@ -10,7 +10,7 @@ Manage the workstations centrally: remote administration, least-privilege local 
 - [x] Tech Support group is local admin on workstations only (Restricted Groups or Group Policy Preferences)
 - [x] Password and account lockout policy set (lockout threshold is currently 0, so accounts never lock)
 - [x] USB storage blocked for standard users
-- [ ] Windows LAPS: schema updated, GPO applied, each client has its own managed local admin password
+- [x] Windows LAPS: schema updated, GPO applied, each client has its own managed local admin password
 - [ ] Leftover local admin `sam` (from cloning WIN11-01) disabled on all clients by GPO, after LAPS works
 
 ## Log
@@ -30,3 +30,10 @@ Manage the workstations centrally: remote administration, least-privilege local 
 - scarter denied access to a USB drive
   ![scarter denied access to a USB drive](screenshots/usb-denied.png)
 - LAB - USB Block denies all removable storage for LAB users; IT is outside LAB. Tested with scarter (denied) and mbrooks (allowed)
+- LAPS password for WIN11-01 stored encrypted in AD
+  ![LAPS password for WIN11-01 stored encrypted in AD](screenshots/laps-win11-01.png)
+
+### 2026-12-23
+- LAPS passwords encrypted in AD for all five clients
+  ![LAPS passwords encrypted in AD for all five clients](screenshots/laps-all-clients.png)
+- LAPS live on WIN11-01 to 05. Custom account WLapsAdmin, encrypted, PassDecrypt_GG can read and decrypt
