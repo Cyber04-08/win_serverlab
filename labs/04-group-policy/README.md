@@ -11,7 +11,7 @@ Manage the workstations centrally: remote administration, least-privilege local 
 - [x] Password and account lockout policy set (lockout threshold is currently 0, so accounts never lock)
 - [x] USB storage blocked for standard users
 - [x] Windows LAPS: schema updated, GPO applied, each client has its own managed local admin password
-- [ ] Leftover local admin `sam` (from cloning WIN11-01) disabled on all clients by GPO, after LAPS works
+- [x] Leftover local admin `sam` (from cloning WIN11-01) disabled on all clients by GPO, after LAPS works
 
 ## Log
 
@@ -37,3 +37,5 @@ Manage the workstations centrally: remote administration, least-privilege local 
 - LAPS passwords encrypted in AD for all five clients
   ![LAPS passwords encrypted in AD for all five clients](screenshots/laps-all-clients.png)
 - LAPS live on WIN11-01 to 05. Custom account WLapsAdmin, encrypted, PassDecrypt_GG can read and decrypt
+- WIN11-02: Summer disabled by GPO, WLapsAdmin still enabled
+  ![WIN11-02: Summer disabled by GPO, WLapsAdmin still enabled](screenshots/old-admin-disabled.png)

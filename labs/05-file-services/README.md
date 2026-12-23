@@ -11,4 +11,7 @@ Department file shares on DC01 with group-based permissions, mapped to users by 
 - [ ] An HR user is denied access to the Finance share, with a screenshot
 
 ## Log
-_Add dated entries as you go._
+
+### 2026-12-23
+- Disabled sam (WIN11-01) and Summer (WIN11-02 to 05) with GPP Update, targeted by computer name
+- Found WinRM stopped and its firewall rules off on WIN11-04. WS - Remote Management needs a fix
